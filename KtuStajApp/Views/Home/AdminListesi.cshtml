@@ -1,0 +1,90 @@
+﻿@using KtuStajApp.Models
+@model List<Adminler>
+@{
+    ViewBag.Title = "AdminListesi";
+}
+
+<h2 style="color:black"><b>Admin Listesi</b></h2>
+<br /><br />
+@{ int sira = 1;}
+
+<table id="customDataTable" class="table table-bordered" style="background-color:#e5e3e2;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>E-Postas</th>
+            <th>Mülakat Sayısı</th>
+            <th>Mülakatları Görüntüle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Adminler admin in Model)
+        {
+            <tr>
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @admin.Ad
+                </td>
+                <td>
+                    @admin.Soyad
+                </td>
+                <td>
+                    @admin.Mail
+                </td>
+                <td>
+                    @admin.Stajlar.Count
+                </td>
+                <td>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#mulakatlarModal" data-adm-id="@admin.ID">
+                        <span class="glyphicon glyphicon-eye-open"></span> Mülakatları Görüntüle
+                    </button>
+                </td>
+                @{ sira++;}
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<div class="col-md-offset-5 col-md-2">
+    <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Anasayfa</a>
+</div>
+
+
+<div class="modal fade" id="mulakatlarModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel"><b>Mülakatlar</b></h4>
+            </div>
+            <div class="modal-body" id="modal_body">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(function () {
+
+        $('#mulakatlarModal').on('show.bs.modal', function (e) {
+
+            var btn = $(e.relatedTarget);
+            var admid = btn.data("adm-id");
+            $("#modal_body").load("/Home/ModalMulakatlar/" + admid);
+        })
+
+    });
+
+</script>
+

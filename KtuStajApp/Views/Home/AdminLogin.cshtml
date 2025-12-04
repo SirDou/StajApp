@@ -1,0 +1,65 @@
+﻿@using KtuStajApp.Models
+@model Adminler
+@{
+    ViewBag.Title = "Admin Girişi";
+}
+
+<link href="~/Content/ogrenci-admin-login.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-2.2.0.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+<style>
+    .input-validation-error {
+        border-color: #da4737;
+    }
+
+    .field-validation-error {
+        background-color: #da4737;
+        color: white;
+        margin-top: 0px;
+        border-radius: 5px;
+        padding: 3px;
+        position: relative;
+        text-align: center;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <section class="login-info">
+        <div class="container">
+            <div class="row main">
+                <div class="form-header" style="background-color:#da4737">
+                    <h1 class="text-center ">Admin Girişi</h1>
+                </div>
+                <div class="main-content" style="border-color:#da4737">
+                    @if (ViewBag.AdminLoginError != null)
+                    {
+                        <p class="text-center" style="color:white;background-color:#da4737;border-radius:5px;"><b>@ViewBag.AdminLoginError</b></p>
+                    }
+                    
+
+                    <div class="input-group ">
+                        <span class="input-group-addon" style="color:#da4737;"><span class="glyphicon glyphicon-user" aria-hidden="true"></span></span>
+                        @Html.TextBoxFor(model => model.Mail, new { @class = "form-control", placeholder = "E-Postanız", type="email" })
+                        @Html.ValidationMessageFor(model => model.Mail, "", new { @class = "text-danger" })
+                    </div>
+                    
+                    <div class="input-group">
+                        <span class="input-group-addon" style="color:#da4737;"><span class="glyphicon glyphicon-lock" aria-hidden="true"></span></span>
+                        @Html.TextBoxFor(model => model.Sifre, new { @class = "form-control", placeholder = "Şifreniz", type = "password" })
+                        @Html.ValidationMessageFor(model => model.Sifre, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group ">
+                        <button type="submit" class="btn btn-lg btn-block login-button" style="background-color:#da4737;color:white;">Giriş</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+}

@@ -1,0 +1,189 @@
+﻿@using KtuStajApp.ViewModels
+@model MulakatEkleViewModel
+@{
+    ViewBag.Title = "MulakatEkle";
+}
+
+
+@using (Html.BeginForm("MulakatEkle", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(x => x.Stajlar.ID)
+<div class="col-md-6 col-md-offset-3 form-group">
+    <h2 style="color:black"><b>Mülakat Ekle</b></h2>
+    <hr />
+    @Html.LabelFor(x => x.Stajlar.Ogrenci.Numara, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.Ogrenci.Numara, new { @class = "form-control", disabled = "disabled" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.Ogrenci.Ogretim, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.Ogrenci.Ogretim, new { @class = "form-control", disabled = "disabled" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.KurumAdi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.KurumAdi, new { @class = "form-control", disabled = "disabled" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.ToplamGun, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.ToplamGun, new { @class = "form-control", disabled = "disabled" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.StajKonusu, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.StajKonusu, new { @class = "form-control", disabled = "disabled" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.MulakatTarihi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.MulakatTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    <br />
+
+    @Html.LabelFor(x => x.Stajlar.MulakatSaati, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Stajlar.MulakatSaati, "{0:HH:mm}", new { @class = "form-control", type = "time", id = "saat" })
+    <br />
+    <div class="row">
+        &nbsp;&nbsp;&nbsp; @Html.LabelFor(x => x.Stajlar.KabulEdilenGun, new { style = "color:black;font-size:20px;" })
+    </div>
+    <div class="row">
+        <div class="col-md-9">
+            @Html.TextBoxFor(x => x.Stajlar.KabulEdilenGun, new { @class = "form-control", id = "txtKabul" })
+        </div>
+
+        <div class="col-md-1">
+            <button id="gunHesapla" type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#myModal">Gün Hesapla</button>
+        </div>
+    </div>
+
+    <br />
+
+    @Html.Label("Mülakat Görevlisi", new { style = "color:black;font-size:20px;" })
+    @Html.DropDownListFor(x => x.Stajlar.Admin.ID, new SelectList(Model.Adminler, "ID", "Ad"), new { @class = "form-control" })
+    <hr />
+    <button type="submit" class="btn col-md-offset-5 col-md-2" style="background-color:green;color:white;"><span class="glyphicon glyphicon-ok"></span> Kaydet</button>
+</div>
+}
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel"><b>Kabul Edilen Gün</b></h4>
+            </div>
+            <div class="modal-body">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Devam</span>
+                    <input id="a" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Çaba ve Çalışma</span>
+                    <input id="b" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">İşi Vaktinde Yapma</span>
+                    <input id="c" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Amire Karşı Davranış</span>
+                    <input id="d" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">İş Arkadaşlarına Karşı Davranış</span>
+                    <input id="e" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Proje</span>
+                    <input id="f" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Düzen</span>
+                    <input id="g" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Sunum</span>
+                    <input id="h" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">İçerik</span>
+                    <input id="i" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Mülakat</span>
+                    <input id="j" type="text" class="form-control" placeholder="[0 - 100]" aria-describedby="sizing-addon3">
+                </div>
+                <br />
+                <div class="input-group input-group-sm">
+                    <span class="input-group-addon" id="sizing-addon3">Staj Yapılan Gün</span>
+                    <input id="k" type="text" class="form-control" placeholder="Staj Yapılan Gün" aria-describedby="sizing-addon3">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnHesap" type="button" class="btn btn-primary" data-dismiss="modal">Hesapla</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $('#btnHesap').click(function () {
+
+        var a = $("#a").val();
+        var devam = parseInt(a);
+        devam = (devam * 4) / 100;
+
+        var b = $("#b").val();
+        var caba = parseInt(b);
+        caba = (caba * 4) / 100;
+
+        var c = $("#c").val();
+        var isYapma = parseInt(c);
+        isYapma = (isYapma * 4) / 100;
+
+        var d = $("#d").val();
+        var davranis = parseInt(d);
+        davranis = (davranis * 4) / 100;
+
+        var e = $("#e").val();
+        var isArkadaslari = parseInt(e);
+        isArkadaslari = (isArkadaslari * 4) / 100;
+
+        var f = $("#f").val();
+        var proje = parseInt(f);
+        proje = (proje * 15) / 100;
+
+        var g = $("#g").val();
+        var duzen = parseInt(g);
+        duzen = (duzen * 5) / 100;
+
+        var h = $("#h").val();
+        var sunum = parseInt(h);
+        sunum = (sunum * 5) / 100;
+
+        var i = $("#i").val();
+        var icerik = parseInt(i);
+        icerik = (icerik * 15) / 100;
+
+        var j = $("#j").val();
+        var mulakat = parseInt(j);
+        mulakat = (mulakat * 40) / 100;
+
+        var k = $("#k").val();
+        var stajGunu = parseInt(k);
+
+        var sonuc = devam + caba + isYapma + davranis + isArkadaslari + proje + duzen + sunum + icerik + mulakat;
+        var kabul = (stajGunu * sonuc) / 100;
+        var son = parseInt(kabul);
+        $('#txtKabul').val(son);
+    });
+</script>
+
+

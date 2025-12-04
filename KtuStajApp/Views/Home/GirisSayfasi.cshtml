@@ -1,0 +1,90 @@
+﻿@using KtuStajApp.Models
+@{
+    /**/
+
+    ViewBag.Title = "GirisSayfasi";
+}
+
+<h2 style="color:black;text-align:center"><b>Ana Sayfa</b></h2>
+<hr /><br /><br />
+@if (Session["user"] != null)
+{
+    Ogrenciler ogr = Session["user"] as Ogrenciler;
+    Adminler adm = Session["user"] as Adminler;
+    if (ogr != null)
+    {
+        if (ogr.isAdmin == false)
+        {
+
+
+            <div style="text-align:center">
+                <div class="btn-group" role="group">
+                    <a href="/Home/OgrenciProfil" class="btn btn-info btn-lg" style="width:200px">
+                        <span class="glyphicon glyphicon-user"> Profilim</span>
+                    </a>
+                    <a href="/Home/OgrenciStajlarim" class="btn btn-warning btn-lg" style="width:200px">
+                        <span class="glyphicon glyphicon-folder-open"> Stajlarım</span>
+                    </a>
+                    <a href="/Home/OgrenciStajEkle" class="btn btn-success btn-lg" style="width:200px">
+                        <span class="glyphicon glyphicon-plus"> Staj Ekle</span>
+                    </a>
+                </div>
+            </div>
+
+
+        }
+    }
+    if (adm != null)
+    {
+        if (adm.isAdmin == true)
+        {
+
+            <div style="text-align:center">
+                <div class="btn-group" role="group">
+                    <a href="/Home/ButunStajlar" class="btn btn-info btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-asterisk"> Bütün Stajlar</span>
+                    </a>
+
+                    <a href="/Home/BelirlenmemisMulakatlar" class="btn btn-lg" style="width:300px;background-color:#d55033;color:white;">
+                        <span class="glyphicon glyphicon-question-sign"> Belirlenmemiş Mülakatlar</span>
+                    </a>
+
+                    <a href="/Home/BenimMulakatlarim" class="btn btn-warning btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-screenshot"> Benim Mülakatlarım</span>
+                    </a>
+                </div>
+            </div>
+            <br /><br />
+            <div style="text-align:center">
+                <div class="btn-group" role="group">
+                    <a href="/Home/BelirlenmisMulakatlar" class="btn btn-success btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-ok-circle"> Belirlenmiş Mülakatlar</span>
+                    </a>
+
+                    <a href="/Home/SonuclanmisMulakatlar" class="btn btn-primary btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-check"> Sonuçlanmış Mülakatlar</span>
+                    </a>
+
+                    <a href="/Home/OgrenciListesi" class="btn btn-default btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-list"> Öğrenci Listesi</span>
+                    </a>
+                </div>
+            </div>
+
+            <br /><br />
+            <div style="text-align:center">
+                <div class="btn-group" role="group">
+                    <a href="/Home/AdminEkle" class="btn btn-danger btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-plus-sign"> Admin Ekle</span>
+                    </a>
+                    <a href="/Home/AdminListesi" class="btn btn-danger btn-lg" style="width:300px">
+                        <span class="glyphicon glyphicon-align-justify"> Admin Listesi</span>
+                    </a>
+                </div>
+            </div>
+
+
+        }
+    }
+
+}

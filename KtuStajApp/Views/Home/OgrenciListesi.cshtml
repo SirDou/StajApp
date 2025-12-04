@@ -1,0 +1,139 @@
+﻿@using KtuStajApp.Models
+@model List<Ogrenciler>
+@{
+    ViewBag.Title = "OgrenciListesi";
+}
+
+<div class="col-md-12">
+    <h2 style="color:black"><b>Öğrenci Listesi</b></h2>
+</div>
+<div class="col-md-12" style="text-align:right">
+    <a href="/Home/OgrenciListesiExcel" class="btn btn-danger"><span class="glyphicon glyphicon-download-alt"></span>  Excel Formatı</a>
+</div>
+<br />
+
+@{int sira = 1;}
+
+<table id="customDataTable" class="table table-bordered" style="background-color:#e5e3e2;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Numara</th>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>Öğretim</th>
+            <th>E-Posta</th>
+            <th>Kabul Edilen Staj</th>
+            <th>Öğrencinin Stajları</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Ogrenciler ogrenci in Model)
+        {
+            if(ogrenci.KabulEdilmisGun >= 57)
+            {
+                <tr style="background-color:#2cfc00">
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @ogrenci.Numara
+                </td>
+                <td>
+                    @ogrenci.Ad
+                </td>
+                <td>
+                    @ogrenci.Soyad
+                </td>
+                <td>
+                    @ogrenci.Ogretim
+                </td>
+                <td>
+                    @ogrenci.Mail
+                </td>
+
+                <td>
+                    <b>@(ogrenci.KabulEdilmisGun + " (Staj Tamamlanmış)")</b>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#stajlarModal" data-ogr-id="@ogrenci.ID">
+                        <span class="glyphicon glyphicon-eye-open"></span> Stajları Görüntüle
+                    </button>
+                </td>
+                @{ sira++;}
+            </tr>
+            }
+            else
+            {
+                <tr>
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @ogrenci.Numara
+                </td>
+                <td>
+                    @ogrenci.Ad
+                </td>
+                <td>
+                    @ogrenci.Soyad
+                </td>
+                <td>
+                    @ogrenci.Ogretim
+                </td>
+                <td>
+                    @ogrenci.Mail
+                </td>
+
+                <td>
+                    @ogrenci.KabulEdilmisGun
+                </td>
+                <td>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#stajlarModal" data-ogr-id="@ogrenci.ID">
+                        <span class="glyphicon glyphicon-eye-open"></span> Stajları Görüntüle
+                    </button>
+                </td>
+             </tr>
+            }
+            
+        }
+    </tbody>
+</table>
+
+<div class="col-md-offset-5 col-md-2">
+    <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Ana Sayfa</a>
+</div>
+
+
+<div class="modal fade" id="stajlarModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel"><b>Öğrencinin Stajları</b></h4>
+            </div>
+            <div class="modal-body" id="modal_body">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(function () {
+
+        $('#stajlarModal').on('show.bs.modal', function (e) {
+
+            var btn = $(e.relatedTarget);
+            var ogrid = btn.data("ogr-id");
+            $("#modal_body").load("/Home/OgrenciListeStaji/" + ogrid);
+        })
+
+    });
+
+</script>
+

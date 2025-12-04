@@ -1,0 +1,56 @@
+﻿@using KtuStajApp.Models
+@model Adminler
+@{
+    ViewBag.Title = "AdminEkle";
+}
+
+
+<script src="~/Scripts/jquery-2.2.0.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+<style>
+    .input-validation-error {
+        border-color: #da4737;
+    }
+
+    .field-validation-error {
+        background-color: #da4737;
+        color: white;
+        margin-top: 0px;
+        border-radius: 5px;
+        padding: 3px;
+        position: relative;
+        text-align: center;
+    }
+</style>
+
+@using (Html.BeginForm("AdminEkle", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+<div class="col-md-6 col-md-offset-3 form-group">
+    <h2 style="color:black"><b>Admin Ekle</b></h2>
+    <hr />
+
+    @Html.LabelFor(x => x.Ad, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
+    <br />
+
+    @Html.LabelFor(x => x.Soyad, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Soyad, new { @class = "form-control" })
+    @Html.ValidationMessage("Soyad", "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.Mail, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Mail, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "email" })
+    @Html.ValidationMessageFor(x => x.Mail, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.Sifre, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Sifre, "{0:yyyy-MM-dd}", new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.Sifre, "", new { @class = "text-danger" })
+    <hr />
+    <button type="submit" class="btn col-md-offset-5 col-md-2" style="background-color:green;color:white"><span class="glyphicon glyphicon-ok"></span> Kaydet</button>
+</div>
+}
+

@@ -1,0 +1,92 @@
+﻿@using KtuStajApp.Models
+@model Ogrenciler
+@{
+    ViewBag.Title = "OgrenciProfili";
+}
+
+<div class="container">
+    <div class="col-md-12">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="row">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h2 style="color:black"><b>Profilim</b></h2>
+                                <hr>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form>
+                                    <div class="form-group row">
+                                        <label for="Mail" class="col-4 col-form-label" style="color:black;font-size:20px;">E-Posta</label>
+                                        <div class="col-8">
+                                            @Html.TextBoxFor(x => x.Mail, new { Name = "Mail", id = "Mail", @class = "form-control here", required = "required", disabled = "disabled" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="Ad" class="col-4 col-form-label" style="color:black;font-size:20px;">Ad</label>
+                                        <div class="col-8">
+                                            @Html.TextBoxFor(x => x.Ad, new { Name = "Ad", id = "Ad", @class = "form-control here", required = "required", disabled = "disabled" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="Soyad" class="col-4 col-form-label" style="color:black;font-size:20px;">Soyad</label>
+                                        <div class="col-8">
+                                            @Html.TextBoxFor(x => x.Soyad, new { Name = "Soyad", id = "Soyad", @class = "form-control here", required = "required", disabled = "disabled" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="Ogretim" class="col-4 col-form-label" style="color:black;font-size:20px;">Öğretim</label>
+                                        <div class="col-8">
+                                            @Html.TextBoxFor(x => x.Ogretim, new { Name = "Ogretim", id = "Ogretim", @class = "form-control here", required = "required", disabled = "disabled" })
+                                        </div>
+                                    </div>
+
+                                    @if(Model.KabulEdilmisGun >= 57)
+                                    {
+                                        <div class="form-group row">
+                                            <label for="KabulEdilmisGun" class="col-4 col-form-label" style="color:black;font-size:20px;">Kabul Edilmiş Gün</label>
+                                            <div class="col-5">
+                                                @Html.TextBoxFor(x => x.KabulEdilmisGun, new { Name = "KabulEdilmisGun", id = "KabulEdilmisGun", @class = "form-control here", required = "required", disabled = "disabled" })
+                                            </div>
+                                            <div class="col-3">
+                                                <p style="color:white; background-color:green; text-align:center;">
+                                                    <b>STAJINIZ TAMAMLANMIŞ</b>
+                                                    <span class="glyphicon glyphicon-ok"></span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group row">
+                                            <label for="KabulEdilmisGun" class="col-4 col-form-label" style="color:black;font-size:20px;">Kabul Edilmiş Gün</label>
+                                            <div class="col-8">
+                                                @Html.TextBoxFor(x => x.KabulEdilmisGun, new { Name = "KabulEdilmisGun", id = "KabulEdilmisGun", @class = "form-control here", required = "required", disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    }
+                                    
+                                    <hr />
+                                    <div class="form-group row">
+                                        <div class="col-md-offset-5 col-md-2">
+                                            <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Ana Sayfa</a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

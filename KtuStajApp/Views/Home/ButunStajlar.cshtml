@@ -1,0 +1,139 @@
+﻿@using KtuStajApp.Models
+@model List<Stajlar>
+@{
+    ViewBag.Title = "ButunStajlar";
+}
+<div class="col-md-12">
+    <h2 style="color:black"><b>Bütün Stajlar</b></h2>
+</div>
+<div class="col-md-12" style="text-align:right">
+    <a href="/Home/ButunStajlarExcel" class="btn btn-danger"><span class="glyphicon glyphicon-download-alt"></span>  Excel Formatı</a>
+</div>
+<br />
+<hr />
+
+
+@{
+    Adminler adm = Session["user"] as Adminler;
+    int sira = 1;
+}
+<table id="customDataTable" class="table table-bordered" style="background-color:#e5e3e2;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Numara</th>
+            <th>Öğretim</th>
+            <th>Kurum Adı</th>
+            <th>Şehir</th>
+            <th>Staj Günü</th>
+            <th>Mülakat Tarihi</th>
+            <th>Mülakat Saati</th>
+            <th>Mülakat Sonucu</th>
+            <th>Mülakat Görevlisi</th>
+            <th>Mülakat Durumu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Stajlar staj in Model)
+        {
+            <tr>
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @staj.Ogrenci.Numara
+                </td>
+                <td>
+                    @staj.Ogrenci.Ogretim
+                </td>
+                <td>
+                    @staj.KurumAdi
+                </td>
+                <td>
+                    @staj.Sehir
+                </td>
+                <td>
+                    @staj.ToplamGun
+                </td>
+                @if(staj.MulakatTarihi == null)
+                {
+                    <td>
+                        Belirlenmedi
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.MulakatTarihi.Value.ToString("dd-MM-yyyy")
+                    </td>
+                }
+                @if(staj.MulakatSaati == null)
+                {
+                    <td>
+                        Belirlenmedi
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.MulakatSaati.Value.ToString("HH:mm")
+                    </td>
+                }
+                @if(staj.KabulEdilenGun == 0)
+                {
+                    <td>
+                        Sonuçlanmadı
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.KabulEdilenGun
+                    </td>
+                }
+                @if(staj.Admin == null && staj.Admin == null)
+                {
+                    <td>
+                        Atanmadı
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @(staj.Admin.Ad + " " + staj.Admin.Soyad)
+                    </td>
+                }
+                @if(staj.MulakatTarihi != null && staj.MulakatSaati != null && staj.Admin != null && staj.KabulEdilenGun == 0 && staj.Admin.ID == adm.ID)
+                {
+                    <td>
+                        <a href="/Home/MulakatEkle/@staj.ID" class="btn btn-warning"><span class="glyphicon glyphicon-edit"> Sonuç Hesapla</span></a>
+                    </td>
+                }
+                else if(staj.MulakatTarihi != null && staj.MulakatSaati != null && staj.Admin != null && staj.KabulEdilenGun == 0 && staj.Admin.ID != adm.ID)
+                {
+                    <td>
+                        Mülakat Belirlenmiş
+                    </td>
+                }
+                else if (staj.MulakatTarihi != null && staj.MulakatSaati != null && staj.Admin != null && staj.KabulEdilenGun != 0)
+                {
+                    <td>
+                        Mülakat Sonuçlanmış
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        <a href="/Home/MulakatEkle/@staj.ID" class="btn btn-primary"><span class="glyphicon glyphicon-plus"> Mülakat Ekle</span></a>
+                    </td>
+                }
+                @{ sira++;}
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="col-md-offset-5 col-md-2">
+    <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Ana Sayfa</a>
+</div>
+

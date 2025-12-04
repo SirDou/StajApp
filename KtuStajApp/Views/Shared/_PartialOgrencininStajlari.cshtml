@@ -1,0 +1,90 @@
+﻿@using KtuStajApp.Models
+@model List<Stajlar>
+
+@{ 
+    int sira = 1;
+}
+
+<div>
+    
+    <table id="customDataTable" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Kurum Adı</th>
+                <th>Staj Günü</th>
+                <th>Mülakat Tarihi</th>
+                <th>Mülakat Saati</th>
+                <th>Mülakat Sonucu</th>
+                <th>Mülakat Görevlisi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Stajlar staj in Model)
+            {
+                <tr>
+                    <td>
+                        @sira
+                    </td>
+                    <td>
+                        @staj.KurumAdi
+                    </td>
+                    <td>
+                        @staj.ToplamGun
+                    </td>
+                    @if (staj.MulakatTarihi == null)
+                    {
+                        <td>
+                            Belirlenmedi
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @staj.MulakatTarihi.Value.ToString("dd-MM-yyyy")
+                        </td>
+                    }
+                    @if (staj.MulakatSaati == null)
+                    {
+                        <td>
+                            Belirlenmedi
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @staj.MulakatSaati.Value.ToString("HH:mm")
+                        </td>
+                    }
+                    @if (staj.KabulEdilenGun == 0)
+                    {
+                        <td>
+                            Sonuçlanmadı
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @staj.KabulEdilenGun
+                        </td>
+                    }
+                    @if (staj.Admin == null)
+                    {
+                        <td>
+                            Atanmadı
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @(staj.Admin.Ad + " " + staj.Admin.Soyad)
+                        </td>
+
+                    }
+                    @{ sira++;}
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

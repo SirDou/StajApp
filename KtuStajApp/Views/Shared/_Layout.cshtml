@@ -1,0 +1,84 @@
+﻿@using KtuStajApp.Models
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>KTU Staj Bilgi Sistemi</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Images/iconComp.png" rel="icon" />
+    <script src="~/Scripts/jquery-2.2.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/DataTables/dataTables.bootstrap.min.js"></script>
+    <script src="~/Scripts/customDataTable.js"></script>
+    <!-- Custom CSS -->
+    <style>
+        body {
+            padding-top: 70px;
+            background: url('../../Images/uzungol.jpg');
+            background-size: auto;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="/Home/Index"><b>KTU Staj Bilgi Sistemi</b></a>
+            </div>
+            <ul class="nav navbar-nav">
+                
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+
+                @if (Session["user"] != null)
+                 {
+                    Ogrenciler ogr = Session["user"] as Ogrenciler;
+                    Adminler adm = Session["user"] as Adminler;
+                    if (ogr != null)
+                    {
+                        <li><a href="/Home/GirisSayfasi"><span class="glyphicon glyphicon-user" style="color:aqua"></span> <b> Hoşgeldiniz @(ogr.Ad + " " + ogr.Soyad)</b></a></li>
+                    }
+                    else if (adm != null)
+                    {
+                        <li><a href="/Home/GirisSayfasi"><span class="glyphicon glyphicon-user" style="color:aqua"></span> <b> Hoşgeldiniz @(adm.Ad + " " + adm.Soyad)</b></a></li>
+                    }
+                    
+                    <li><a href="/Home/Logout" class="navbar-brand text-right"><span class="glyphicon glyphicon-log-out" style="color:coral"></span> <b> Çıkış Yap</b></a></li>
+                 }
+
+            </ul>
+        </div>
+    </nav>
+    <!-- Page Content -->
+    <div class="container">
+
+        <div class="row">
+
+            @RenderBody()
+            <br /><br /><br /><br /><br />
+        </div>
+        <!-- /.row -->
+
+    </div>
+    <!-- /.container -->
+
+</body>
+
+</html>

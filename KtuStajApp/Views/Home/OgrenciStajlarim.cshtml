@@ -1,0 +1,113 @@
+﻿@using KtuStajApp.Models
+@model List<Stajlar>
+@{
+    ViewBag.Title = "OgrenciStajlarim";
+}
+
+
+<h2 style="color:black"><b>Stajlarım</b></h2>
+<br /><br />
+
+@{ int sira = 1;}
+
+<table id="customDataTable" class="table table-bordered" style="background-color:#e5e3e2;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Kurum Adı</th>
+            <th>Şehir</th>
+            <th>Başlama Tarihi</th>
+            <th>Bitiş Tarihi</th>
+            <th>Toplam Gün</th>
+            <th>Staj Konusu</th>
+            <th>Sınıf Bilgisi</th>
+            <th>Mülakat Tarihi</th>
+            <th>Mülakat Saati</th>
+            <th>Mülakat Görevlisi</th>
+            <th>Kabul Edilen Gün</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Stajlar staj in Model)
+        {
+            <tr>
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @staj.KurumAdi
+                </td>
+                <td>
+                    @staj.Sehir
+                </td>
+                <td>
+                    @staj.BaslamaTarihi.Value.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @staj.BitisTarihi.Value.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @staj.ToplamGun
+                </td>
+                <td>
+                    @staj.StajKonusu
+                </td>
+                <td>
+                    @staj.SinifBilgisi
+                </td>
+                @if (staj.MulakatTarihi == null)
+                {
+                    <td>
+                        Belirlenmedi
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.MulakatTarihi.Value.ToString("dd-MM-yyyy")
+                    </td>
+                }
+                @if (staj.MulakatSaati == null)
+                {
+                    <td>
+                        Belirlenmedi
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.MulakatSaati.Value.ToString("HH:mm")
+                    </td>
+                }
+                @if(staj.Admin == null)
+                {
+                    <td>
+                        Belirlenmedi
+                    </td>
+                }
+                else {
+                    <td>@(staj.Admin.Ad + " " + staj.Admin.Soyad)</td>
+                }
+                @if(staj.KabulEdilenGun == 0)
+                {
+                    <td>
+                        Sonuçlanmadı
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @staj.KabulEdilenGun
+                    </td>
+                }
+                @{ sira++;}
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<div class="col-md-offset-5 col-md-2">
+    <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Anasayfa</a>
+</div>
+

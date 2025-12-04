@@ -1,0 +1,77 @@
+﻿@using KtuStajApp.Models
+@model List<Stajlar>
+@{
+    ViewBag.Title = "SonuclanmisMulakatlar";
+}
+
+<div class="col-md-12">
+    <h2 style="color:black"><b>Sonuçlanmış Mülakatlar</b></h2>
+</div>
+<div class="col-md-12" style="text-align:right">
+    <a href="/Home/SonuclanmisMulakatlarExcel" class="btn btn-danger"><span class="glyphicon glyphicon-download-alt"></span>  Excel Formatı</a>
+</div>
+<br />
+
+@{ int sira = 1;}
+
+<table id="customDataTable" class="table table-bordered" style="background-color:#e5e3e2;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Numara</th>
+            <th>Öğretim</th>
+            <th>Kurum Adı</th>
+            <th>Şehir</th>
+            <th>Staj Günü</th>
+            <th>Mülakat Tarihi</th>
+            <th>Mülakat Saati</th>
+            <th>Mülakat Sonucu</th>
+            <th>Mülakat Görevlisi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Stajlar staj in Model)
+        {
+            <tr>
+                <td>
+                    @sira
+                </td>
+                <td>
+                    @staj.Ogrenci.Numara
+                </td>
+                <td>
+                    @staj.Ogrenci.Ogretim
+                </td>
+                <td>
+                    @staj.KurumAdi
+                </td>
+                <td>
+                    @staj.Sehir
+                </td>
+                <td>
+                    @staj.ToplamGun
+                </td>
+
+                <td>
+                    @staj.MulakatTarihi.Value.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @staj.MulakatSaati.Value.ToString("HH:mm")
+                </td>
+                <td>
+                    @staj.KabulEdilenGun
+                </td>
+                <td>
+                    @(staj.Admin.Ad + " " + staj.Admin.Soyad)
+                </td>
+                @{ sira++;}
+            </tr>
+
+        }
+
+    </tbody>
+</table>
+
+<div class="col-md-offset-5 col-md-2">
+    <a href="/Home/GirisSayfasi" class="btn btn-primary"><span class="glyphicon glyphicon-arrow-left"></span> Ana Sayfa</a>
+</div>

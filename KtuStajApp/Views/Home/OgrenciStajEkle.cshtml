@@ -1,0 +1,71 @@
+﻿@using KtuStajApp.Models
+@model Stajlar
+@{
+    ViewBag.Title = "OgrenciStajEkle";
+}
+
+<script src="~/Scripts/jquery-2.2.0.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+<style>
+    .input-validation-error {
+        border-color: #da4737;
+    }
+
+    .field-validation-error {
+        background-color: #da4737;
+        color: white;
+        margin-top: 0px;
+        border-radius: 5px;
+        padding: 3px;
+        position: relative;
+        text-align: center;
+    }
+</style>
+
+@using (Html.BeginForm("OgrenciStajEkle", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+<div class="col-md-6 col-md-offset-3 form-group">
+    <h2 style="color:black"><b>Staj Ekle</b></h2>
+    <hr />
+    
+    @Html.LabelFor(x => x.KurumAdi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.KurumAdi, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.KurumAdi, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.Sehir, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.Sehir, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.Sehir, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.BaslamaTarihi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.BaslamaTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(x => x.BaslamaTarihi, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.BitisTarihi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.BitisTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(x => x.BitisTarihi, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.ToplamGun, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.ToplamGun, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.ToplamGun, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.StajKonusu, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.StajKonusu, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.StajKonusu, "", new { @class = "text-danger" })
+    <br />
+
+    @Html.LabelFor(x => x.SinifBilgisi, new { style = "color:black;font-size:20px;" })
+    @Html.TextBoxFor(x => x.SinifBilgisi, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.SinifBilgisi, "", new { @class = "text-danger" })
+    <hr />
+    <button type="submit" class="btn col-md-offset-5 col-md-2" style="background-color:green;color:white;"><span class="glyphicon glyphicon-ok"></span> Kaydet</button>
+</div>
+}
+
